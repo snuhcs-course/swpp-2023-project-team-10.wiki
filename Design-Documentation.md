@@ -25,51 +25,62 @@
 [Data Models figma](https://www.figma.com/file/T92c3QIwbAr7LMgUTUQiSg/Database-Diagram-(Community)?type=design&mode=design&t=lpQzPPkn8gYLZcdf-1)
 ![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/78092728/bd36144a-b9aa-4386-bd22-34924641a952)
 
+User Table [Server Only]
 
-ID | Primary key |  
--- | -- | --
-name | string | 이름
-email | string | 이메일
-password | string | Hashed Value
-createdAt |   | 회원가입 시간
-lastLoggedIn |   | 최근 로그인 시간
+| ID  | int  | primary key |
+| --- | --- | --- |
+| name | varchar(25) | user’s name |
+| email | varchar(250) | user’s email |
+| password | varchar(255) | hashed_value |
+| created_at | timestamp | registered time |
 
-Plans {ID} Table [Local & Server]
+Schedule Table [Local & Server]
 
-ID | Primary key |  
--- | -- | --
-title | string | 제목
-type | int | Schedule, Todo 구분
-start … |   | 시간
-note | string | 메모
-repeatId | int | 반복일정 묶기
-categoryID | foreign key | 과제, 업무
-priority | int | 중요도
-isComplete | bool | 완료 여부
+| ID  | int  | primary key |
+| --- | --- | --- |
+| user_id | int  | foreign key |
+| title | varchar(25) | title of schedule |
+| start_time | timestamp | year/month/day/hour |
+| end_time | timestamp | year/month/day/hour |
+| memo | varchar(250) | content |
+| repeat_group_id | int | group repeated schedule by group_id |
+| category_id | int | foreign key |
+| priority | int | priortiy of schedule |
 
-Chats {ID} Table [Local & Server]
+Todo Table [Local & Server]
 
-ID | Primary key |  
--- | -- | --
-createdAt | date format | user가 채팅 보낸 시간
-content | string | user의 채팅 내용
-response | string | gpt api의 답변 내용
-relatedPlanId | foreign key | 관련 plan id
+| ID  | int  | primary key |
+| --- | --- | --- |
+| user_id | int  | foriegn key |
+| title | varchar(25) | title of Todo |
+| start_time | timestamp | year/month/day/time/hour |
+| end_time | timestamp | year/month/day/time/hour |
+| memo | varchar(250) | content |
+| repeat_group_id | int | group repeated Todo by group_id |
+| category_id | int | foreign key |
+| priority | int | priority of Todo |
+| complete | bool | completion stautus |
 
-Category Table
+Message Table [Local & Server]
 
-ID | Primary key |  
--- | -- | --
-title | string | 카테고리 이름
+| ID | int | Primary key |
+| --- | --- | --- |
+| user_id | int | foreign key |
+| sent_time | timestamp | created time of message |
+| message_from_manager | varchar(511) |  |
+| content | varchar(511) | message content |
 
-달력 Table [Local Only]
+Category Table 
 
-- 공휴일 정보
-    - Material CalenderView 라이브러리 + 공공데이터포털 공휴일 api 활용
+| ID | int | Primary key |
+| --- | --- | --- |
+| user_id | int | foreign key |
+| title | varchar(25) | title of category |
+| default_priority | int |  |
 
 ## Implementation Details
 
-프론트엔드
+Frontend - jetpack compose
 
 - MainActivity
 - CalendyApplication
@@ -91,8 +102,8 @@ title | string | 카테고리 이름
 
 - WeeklyCalendarPage
 - MonthlyCalendarPage
-    - [[Material CalenderView library](https://github.com/prolificinteractive/material-calendarview)](https://github.com/prolificinteractive/material-calendarview) + 공공데이터포털 공휴일 API 활용하여 custom calendar 구현
-    - 일정 표시 및 날짜 클릭 클릭 시 해당 날짜의 plan들이 담긴 popup 표시
+    - [Material CalenderView library](https://github.com/prolificinteractive/material-calendarview) + implement custoem calendar using public data portal public holiday API
+    - Display a schedule and pop-up containing plans for that date when you click on it
 - TodoListPage
 - EditPlanPage
 - ManagerPage
@@ -137,28 +148,29 @@ title | string | 카테고리 이름
     `updatePlan(Plan)`: update a plan in local database
     
     `deletePlan(Plan)`: delete a plan in local database
+    
 
-### backend api
+### Backend API
 
-retrofit 라이브러리 활용  https://square.github.io/retrofit/
+use retrofit library  [https://square.github.io/retrofit](https://square.github.io/retrofit/)
 
+|  | URI | GET | POST | PUT | DELETE |
+| --- | --- | --- | --- | --- | --- |
+| User | /user/signup |  | create new user |  |  |
+| User | /user/login |  | login |  |  |
+| User | /user/logout |  | logout |  |  |
+| User | /user/{id} | get specific user |  | edit user info |  |
+| User | /user{id}/password |  |  | change passowrd |  |
+| Schedule/Todo | /plan |  | create a plan |  |  |
+| Schedule/Todo | /plan/{id} | view a plan specified |  | update a plan specified | delete a plan specified |
+| Schedule/Todo | /plan/sync | pull plan  data from remote DB | push plan data to remote DB |  |  |
+| Message | /message/send |  | send a user’s talk to the server |  |  |
+| Message | /message/history/{id} | get chat history of specific user |  |  |  |
 
-  | URI | GET | POST | PUT | DELETE
--- | -- | -- | -- | -- | --
-User | /user/signup |   | create new user |   |  
-User | /user/login |   | login |   |  
-User | /user/logout |   | logout |   |  
-User | /user/{id} | get specific user |   | edit user info |  
-User | /user{id}/password |   |   | change passowrd |  
-Plan | /plan |   | create a plan |   |  
-Plan | /plan/{id} | view a plan specified |   | update a plan specified | delete a plan specified
-Plan | /plan/sync | pull plan  data from remote DB | push plan data to remote DB |   |  
-Chat | /chat/send |   | send a user’s talk to the server |   |  
-Chat | /chat/history/{id} | get chat history of specific user |   |   |  
 
 ## Testing Plan
 
-- Frontend https://developer.android.com/training/testing?hl=ko
+- Frontend 
 
 - Backend (node)
     - unit test - jest 라이브러리 사용  https://jestjs.io/
