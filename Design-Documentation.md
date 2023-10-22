@@ -1,7 +1,3 @@
-# Design Document(Iter 2)
-
-진행 상태: In progress
-
 # Software Development Principles and Practice 2023
 
 ### Product : Calendy
