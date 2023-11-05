@@ -12,34 +12,42 @@
 
 **Rev. 2023/10/21 00:00 ver 1.1 (By Yoonjae Jung)**
 
-- Update Class Diagram & Data Model
+- Updated Class Diagram & Data Model
 - Added ViewModel Diagram
 - Added View Specifications
 - Added Front-End Algorithms
 - Removed redundant data model specification
 - Added API & external library usage details
 
+**Rev. 2023/11/05 18:00 ver 1.2 (By Jaemin Choi)**
+
+- Updated Class Diagram & Data Model
+- Updated Testing plan
+- Updated Application design
+
 ## System Design
 
 ### System Architecture
 
-![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/54761229/d1d502bd-8ace-44f4-9a67-8e43fa91506a)
+![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled.png)
 
 ### Android Application Class Diagram
 
-<img width="14100" alt="Calendy_Class_Diagrams_01_(Copy)" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/54761229/72d61fd9-7fbd-4d57-89d0-6b1c0f34f2cc">
+![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%201.png)
 
-[https://www.figma.com/file/rOKzNxNPedRaR2C9YD7tlc/Class-Diagram-Template-(Community)?type=whiteboard&node-id=1%3A47&t=SvrxN9rCZYornm9u-1](https://www.figma.com/file/kAcxIpQ4J0wVxLSyGm3ZHi/Calendy-Class-Diagrams-01-(Copy)?type=whiteboard&node-id=0%3A1&t=QxOjYCuDGEEgiTDq-1)
+[https://www.figma.com/file/rOKzNxNPedRaR2C9YD7tlc/Class-Diagram-Template-(Community)?type*=whiteboard&node-id=1%3A47&t=SvrxN9rCZYo*rnm9u-1](https://www.figma.com/file/kAcxIpQ4J0wVxLSyGm3ZHi/Calendy-Class-Diagrams-01-(Copy)?type=whiteboard&node-id=0%3A1&t=QxOjYCuDGEEgiTDq-1)
 
 ### Data Models
 
-![Slice_1](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/54761229/cf7fee17-d6a3-4d78-9a64-e39bcba793c4)
+![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%202.png)
+
+![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%203.png)
 
 [https://www.figma.com/file/T92c3QIwbAr7LMgUTUQiSg/Database-Diagram-(Community)?type=design&mode=design&t=lpQzPPkn8gYLZcdf-1](https://www.figma.com/file/T92c3QIwbAr7LMgUTUQiSg/Database-Diagram-(Community)?type=design&mode=design&t=lpQzPPkn8gYLZcdf-1)
 
 ### ViewModel
 
-<img width="3845" alt="Untitled 1" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/54761229/e191946d-1aa0-4d0c-86f4-8d82dc7e635a">
+![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%204.png)
 
 [https://www.figma.com/file/X6zY0h4Cxu4AysL4fiisdM/Untitled?type=whiteboard&node-id=0%3A1&t=sD3xM8wBhg73fFLQ-1](https://www.figma.com/file/X6zY0h4Cxu4AysL4fiisdM/Untitled?type=whiteboard&node-id=0%3A1&t=sD3xM8wBhg73fFLQ-1)
 
@@ -98,12 +106,12 @@
     - `onClickMonthRightButton`: View following month
     - `onClickDayButton`: Show `ViewDayPopupView` for the selected date
     
-    ViewDayPopupView:
+    DayPlanListView:
     
     - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Plan` for the selected day
     - `OnClickPlanButton`: Show `ViewPlanPopupView` for the selected `Plan`
     
-    ViewPlanPopupView:
+    DayPlanDetailView:
     
     - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Plan`
     - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
@@ -117,13 +125,17 @@
     - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Todo`
     - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
 5. EditPlanPage
+    - `onClickDoneButton`: Appoly changes to add/edit `Plan`
     - `onClickCancelButton`: Cancel changes and go back to previous screen
     - `onClickDeleteButton`: Delete the selected `Plan`
-    - `onClickRepeatButton`: Set repetition type for the selected `Plan`
-    - `onClickStartTimeButton`: Set start time for the selected `Plan`
-    - `onClickEndTimeButton`: Set end time for the selected `Schedule`
-    - `onClickMemoButton`: Set content of memo for the selected `Plan`
-    - `onFinishCheckboxChanged`: Toggle state of the selected `Todo`
+    - `SetRepeat`: Set repetition type for the selected `Plan`
+    - `DateSelector`: Set time for the selected `Plan`
+    - `CategorySelector`: Set category for the selected `Plan`
+        
+        CategorySelectorPopupView
+        
+        SetRepeatPopupView
+        
 6. ManagerPage
     - `onClickMicButton`: Start recording voice prompt
     - `onClickSendButton`: Send the content in the message box to AI Manager
@@ -139,19 +151,34 @@
 
 **Data Layers**
 
-- ScheduleRepository: Expose Schedule data to the rest of the app
+- PlanRepository: Expose `Plan` data to the rest of the app that integrate `Schedule` and `Todo`
     
-    `getPlansStream(filter): Flow<Plan>`: retrieves plan data
+    `getPlansStream(filter): Flow<List<Plan>>`: retrieves plan data
     
-    `insertPlan(Plan)`: insert a plan data
+    `getPlanById(id): Flow<Plan>`: retrieves Plan data by Id
     
-    `updatePlan(Plan)`: update a plan data
+    `getAllPlans(): Flow<List<Plan>>`: retrieves whole plan data
     
-    `deletePlan(Plan)`: delete a plan data
+- ScheduleRepository: Expose `Schedule` data to the rest of the app
     
+    `getSchedulesStream(filter): Flow<List<Schdule>>`: retrieves schedule data
+    
+    `insertPlan(Plan)`: insert a schedule data
+    
+    `updatePlan(Plan)`: update a schedule data
+    
+    `deletePlan(Plan)`: delete a schedule data
+    
+- ScheduleLocalDataSource: An interface for local database through `ScheduleDao`
 - TodoRepository: Expose `Todo` data to the rest of the app
     
-    `getTodosStream(filter): Flow<Todo>`: retrieves todo data
+    `getTodosStream(filter): Flow<List<Todo>>`: retrieves todo data
+    
+    `getYearlyTodosStream(filter): Flow<List<Todo>>`: retrieves yearly  todo data
+    
+    `getMonthlyTodosStream(filter): Flow<List<Todo>>`: retrieves monthly todo data
+    
+    `getDailyStream(filter): Flow<List<Todo>>`: retrieves daily todo data
     
     `insertTodo(Todo)`: insert a todo data
     
@@ -159,26 +186,44 @@
     
     `deleteTodo(Todo)`: delete a todo data
     
-- ScheduleLocalDataSource: An interface for local database through `ScheduleDao`
-    
-    `getSchedulesStream(filter):Flow<Plan>`: retrieves query result as stream from local database
-    
-    `insertSchedule(Schedule)`: insert a `Schedule` into local database
-    
-    `updateSchedule(Schedule)`: update a `Schedule` in local database
-    
-    `deleteSchedule(Schedule)`: delete a `Schedule` in local database
-    
 - TodoLocalDataSource: An interface for local database through `TodoDao`
+- MessageRepository: Expose `Message` data to the rest of the app
     
-    `getTodosStream(filter):Flow<Plan>`: retrieves query result as stream from local database
+    `getMessagesStream(filter): Flow<List<Message>>`: retrieves Message data
     
-    `insertTodo(Todo)`: insert a `Todo` into local database
+    `insertTodo(Category)`: insert a Category data
     
-    `updateTodo(Todo)`: update a `Todo` in local database
+    `updateTodo(Category)`: update a Category data
     
-    `deleteTodo(Todo)`: delete a `Todo` in local database
+    `deleteTodo(Category)`: delete a Category data
     
+- MessageLocalDataSource: An interface for local database through `MessageDao`
+- CategoryRepository: Expose `Category` data to the rest of the app
+    
+    `getCategoriesStream(filter): Flow<List<Category>>`: retrieves Category data
+    
+    `getCategoryById(id): Flow<Category>`: retrieves Category data by Id
+    
+    `insertTodo(Category)`: insert a Category data
+    
+    `updateTodo(Category)`: update a Category data
+    
+    `deleteTodo(Category)`: delete a Category data
+    
+- CategoryLocalDataSource: An interface for local database through `CategoryDao`
+- RepeatGroupRepository: Expose `RepeatGroup` data to the rest of the app
+    
+    `getRepeatGroupById(id): Flow<RepeatGroup>`: retrieves RepeatGrouup data by Id
+    
+    `insertTodo(RepeatGroup)`: insert a RepeatGroup data
+    
+    `updateTodo(RepeatGroup)`: update a RepeatGroup data
+    
+    `deleteTodo(RepeatGroup)`: delete a RepeatGroup data
+    
+- RepeatGroupLocalDataSource: An interface for local database through `RepeatGroupDao`
+- RetrofitClient: Expose local data to server using Retrofit
+- CalendyAPI: define Backend API to communicate with server
 
 ### 2. Backend API
 
@@ -214,5 +259,19 @@ use retrofit library  [https://square.github.io/retrofit](https://square.github.
 
 ## Testing Plan
 
+### Frontend Testing
+
 - Unit Test - JUnit, Mockito
+    
+    Do Unit Testing for Viewmodel and Data layer
+    
+    Get test coverage report by Jacoco
+    
 - Integration Test - Espresso
+    
+    Do Integration Testing for application UI
+    
+
+### Backend Testing (Node js)
+
+- jest
