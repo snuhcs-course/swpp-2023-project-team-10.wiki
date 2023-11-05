@@ -33,21 +33,21 @@
 
 ### Android Application Class Diagram
 
-![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%201.png)
+![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/28d83227-9609-4d47-aac6-470dd0530a70)
 
 [https://www.figma.com/file/rOKzNxNPedRaR2C9YD7tlc/Class-Diagram-Template-(Community)?type*=whiteboard&node-id=1%3A47&t=SvrxN9rCZYo*rnm9u-1](https://www.figma.com/file/kAcxIpQ4J0wVxLSyGm3ZHi/Calendy-Class-Diagrams-01-(Copy)?type=whiteboard&node-id=0%3A1&t=QxOjYCuDGEEgiTDq-1)
 
 ### Data Models
 
-![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%202.png)
+![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/8f1a3c4f-8d07-40e8-bc57-87eb70e67b36)
 
-![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%203.png)
+![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/b9b55cac-6109-4135-9d1e-27099cc0c437)
 
 [https://www.figma.com/file/T92c3QIwbAr7LMgUTUQiSg/Database-Diagram-(Community)?type=design&mode=design&t=lpQzPPkn8gYLZcdf-1](https://www.figma.com/file/T92c3QIwbAr7LMgUTUQiSg/Database-Diagram-(Community)?type=design&mode=design&t=lpQzPPkn8gYLZcdf-1)
 
 ### ViewModel
 
-![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled%204.png)
+<img width="3845" alt="Untitled 4" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/f833ec0f-457d-4668-8cb5-d4f90cd25014">
 
 [https://www.figma.com/file/X6zY0h4Cxu4AysL4fiisdM/Untitled?type=whiteboard&node-id=0%3A1&t=sD3xM8wBhg73fFLQ-1](https://www.figma.com/file/X6zY0h4Cxu4AysL4fiisdM/Untitled?type=whiteboard&node-id=0%3A1&t=sD3xM8wBhg73fFLQ-1)
 
