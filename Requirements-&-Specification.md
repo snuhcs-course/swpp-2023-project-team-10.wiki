@@ -14,6 +14,10 @@
 
 - Separated Use Cases & User Stories and added User Stories
 
+**Rev. 2023/11/5 10:00 ver 1.2 (By Jaemin Choi)**
+
+- Add detail wireframe of AI manager feature & update competitive landscape
+
 # Abstact
 
 In today's busy world, keeping track of your schedule is a necessity. Whether it's classes, work, assignments, to-dos, or appointments with people, we use a variety of different methods and tools to keep track of our schedules, including calendars, weekly schedules, and to-do lists. Sometimes, however, our schedules can get scattered and confusing, and we can miss important things.
@@ -30,11 +34,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 # Competitive Landscape
 
-|  | Schedule | Todo | Briefing | Text-based feature call |
-| --- | --- | --- | --- | --- |
-| Google Calendar | o | o | x | x |
-| Samsung Calendar | o | x | x | x |
-| Todo mate | x | o | x | x |
+![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/368f828b-88dc-4bb7-8038-e2e4f913c64f)
 
 # Terms
 
@@ -177,7 +177,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
         1. At least title and time is required.
             1. If it is a schedule, enter start and end time or day.
             2. If it is a todo, enter only a single time or day or month or year.
-        2. Write other optional contents (repeating, location, memo, color)
+        2. Write other optional contents (repeating, category, priority)
     4. Press done button.
 - **Success End**: Data is saved in local storage, and it will be displayed in each views.
 - **Failure End & Extensions**:
@@ -337,4 +337,10 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 # User Interface Requirements
 
-<img width="846" alt="Untitled" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/54761229/906e48cd-27bc-4344-b295-f3f1628a71cc">
+- Calendy overall wireframe
+
+<img width="846" alt="Untitled 1" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/d2119bf9-0825-4ef9-8654-52bc2eb05c81">
+
+- AI manager detail wireframe
+
+![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/6e7b47e9-997c-42e3-8b3f-1dadfcef5042)
