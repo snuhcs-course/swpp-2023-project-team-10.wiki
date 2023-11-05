@@ -29,7 +29,7 @@
 
 ### System Architecture
 
-![Untitled](%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8%20%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%8B%E1%85%B3%E1%86%B7%20fee364d52a0a4919923ad079e5dd3ce5/Untitled.png)
+![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/cebc4f13-b478-4e42-814e-28f51a94a6ce)
 
 ### Android Application Class Diagram
 
