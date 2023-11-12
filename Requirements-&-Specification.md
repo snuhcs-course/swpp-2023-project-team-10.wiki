@@ -18,6 +18,11 @@
 
 - Add detail wireframe of AI manager feature & update competitive landscape
 
+**Rev. 2023/11/12 23:50 ver 1.3 (By Gunwoo Kim)**
+
+- Update User Stories for User Acceptance Test
+
+
 # Abstact
 
 In today's busy world, keeping track of your schedule is a necessity. Whether it's classes, work, assignments, to-dos, or appointments with people, we use a variety of different methods and tools to keep track of our schedules, including calendars, weekly schedules, and to-do lists. Sometimes, however, our schedules can get scattered and confusing, and we can miss important things.
@@ -279,38 +284,35 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 ### User Story 1: Integrated Management of To-Do’s and Schedules
 
-- As a user, I want to manage my tasks, personal schedules, and official schedules(such as school and work) in one application, so that I don’t have to use multiple services to manage my duties.
+- As an organized person, I want to manage my tasks, personal schedules, and official schedules(such as school and work) in one application, so that I don’t have to use multiple services to manage my duties.
 - Acceptance Criteria:
-    - Given I am on the Weekly / Monthly Calendar page, When I set the time time scope, Then all the plans for that week should be distinguishably visible.
-    - Given I am on the Todo List Page, When I set the filter or leave it as none, Then all the ToDo’s matching the condition should be visible, including the ones that weren’t visible in the Weekly Calendar Page and Monthly Calendar page due to not having a specified deadline.
-    
+  - Given I am on the Weekly / Monthly Calendar page, then all the plans for that week / month should be distinguishably visible.
+  - Given I am on the Todo List Page, When I set the filter or leave it as none, Then all the ToDo’s matching the condition should be visible, including the ones that weren’t visible in the Weekly Calendar Page and Monthly Calendar page due to not having a specified deadline.
 
-### User Story 2: Manage Plans via Text Prompt
+### User Story 2: Insert Plan via Text Prompt
 
-- As a user, I want to delete all my plans for today with a single text prompt, so that I don’t have to go through the pain of deleting the plans of today one-by-one.
+- As a user, I want to add new plan quickly using a simple text prompt, so that I can easily update my schedule without navigating through complex menus.
 - Acceptance Criteria:
-    - Given I am on the Manager Page, When I send a message such as “오늘 계획 모두 삭제해줘.”, Then AI Manager should ask for confirmation to delete all the plans of today and do so when confirmed.
-    
+  - Given I am on the Manager Page, When I send a message such as “이번 주 목요일에 컴퓨터구조 시험 추가해줘.”, Then AI Manager should insert corresponding plan (in this case, “컴퓨터구조 시험” for this Thursday) and notice me.
 
-### User Story 3: Manage Plans via Voice Prompt
+### User Story 3: Delete Plans via Text Prompt
 
-- As a user, I want to mark new plans with a single voice command, so that I don’t have to go through finding the correct time scope and typing in all the details.
+- As a user, I want to delete all my plans for today with a single text prompt, so that I don’t have to go through the pain of deleting all the plans one-by-one.
 - Acceptance Criteria:
-    - Given I am on the Manager Page, When I click the Mic Button, Then AI Manager should be ready to receive a voice prompt and execute the requested task.
-    
+  - Given I am on the Manager Page, When I send a message such as “오늘 계획 모두 삭제해줘.”, Then AI Manager should delete all the plans of today and notice me.
 
-### User Story 4: Receive Reminder Notifications with Frequency Respect to Priority of the Plan
+### User Story 4: Get Summarized Report of Plans
 
-- As a user, I want to receive reminder notifications based on the importance of the plan, so that I don’t receive notifications unnecessarily or insufficiently.
+- As a user, I want to receive text summaries for a specific time scope of my future in natural language, so that I can intuitively & quickly evaluate the plans of my upcoming days.
 - Acceptance Criteria:
-    - Given I added a plan with the priority set to a certain value, When I have my phone on, Then reminder notifications should be sent with frequency and time respect to the priority value.
-    
+  - Given I am on the Manager Page, When I ask AI Manager for the summarization of my plans up to a certain point in time, Then AI Manager should give a summarized report that reflects priority & number of plans in natural language.
 
-### User Story 5: Get Summarized Report of Plans
+### User Story 5: Manage Plans via Voice Prompt
 
-- As a user, I want to receive text summaries for a set time scope of my future in natural language, so that I can intuitively & quickly evaluate the plans of my upcoming days.
+- As a user who don’t have free hand now, I want to use AI Manager feature with a single voice command, so that I don’t have to go through finding the correct time scope and typing in all the details.
 - Acceptance Criteria:
-    - Given I am on the Manager Page, When I ask AI Manager for the summarization of my plans up to a certain point in time, Then AI Manager should give a summarized report that reflects factors such as priority & number of plans in natural language.
+  - Given I am on the Manager Page, When I click the Mic Button, Then AI Manager should recognize correct voice prompt as text and execute the requested task.
+  - Given I am using Bixby assistant, When I speak natural language commands for Calendy, Then Calendy app should be open displaying AI Manager page and AI Manager should handle my prompt.
 
 # Non-functional Requirements
 
