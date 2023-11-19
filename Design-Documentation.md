@@ -25,6 +25,14 @@
 - Updated Testing plan
 - Updated Application design
 
+**Rev. 2023/11/19 23:30 ver 1.3 (By Gunwoo Kim)**
+
+- Updated Class Diagram
+- Deleted auth features in View, Implementation Details
+- Deleted auth features in Backend API
+- Updated API & External Library
+- Updated Testing Plan
+
 ## System Design
 
 ### System Architecture
@@ -33,9 +41,12 @@
 
 ### Android Application Class Diagram
 
-![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/28d83227-9609-4d47-aac6-470dd0530a70)
+<img width="7392" alt="UILayer" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/be2ac0a8-8634-45b9-9eae-19164b6ab0cd">
+<img width="11328" alt="Data Layer" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/f11bb9d3-e378-4ec3-a0df-cd7b75f69c1e">
+<img width="300" alt="Manual DI" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/4f38671e-964b-4d17-95ca-7590d9886a7b">
+<img width="600" alt="Datas" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/6f21e107-a6f2-40f7-8d5a-a56586ca075a">
 
-[https://www.figma.com/file/rOKzNxNPedRaR2C9YD7tlc/Class-Diagram-Template-(Community)?type*=whiteboard&node-id=1%3A47&t=SvrxN9rCZYo*rnm9u-1](https://www.figma.com/file/kAcxIpQ4J0wVxLSyGm3ZHi/Calendy-Class-Diagrams-01-(Copy)?type=whiteboard&node-id=0%3A1&t=QxOjYCuDGEEgiTDq-1)
+[Figma Link](https://www.figma.com/file/kAcxIpQ4J0wVxLSyGm3ZHi/Calendy-Class-Diagrams-01-(Copy)?type=whiteboard&node-id=0%3A1&t=QxOjYCuDGEEgiTDq-1)
 
 ### Data Models
 
@@ -53,14 +64,12 @@
 
 ### View
 
-1. Login page
-    - Login using email and password
-2. Weekly Calendar page
+1. Weekly Calendar page
     - View plans for the selected week
     - Add new plan
     - View details of a plan as a pop-up by tapping on the title
     - Navigate to Edit Plan page for the selected plan by tapping on the edit button in the View Plan pop-up
-3. Monthly Calendar page
+2. Monthly Calendar page
     - View plans for the selected month
     - Days with plans that have visibility set to true will be denoted by a dot under the date number
     - View plans for a day as a pop-up by tapping on the date
@@ -68,17 +77,17 @@
     - Add new plan for the selected day by tapping the add button in the View Day pop-up
     - View details of a plan as a pop-up by tapping on the plan in the View Day pop-up
     - Navigate to Edit Plan page for the selected plan by tapping on the edit button in the View Plan pop-up
-4. To-Do List page
+3. To-Do List page
     - View all To-Do’s in chronological order
     - Filter To-Do’s by time, priority, category, and state
     - View details of a To-Do as a pop-up by tapping on the title
     - Navigate to Edit Plan page for the selected plan by tapping on the edit button in the View To-Do pop-up
-5. Edit Plan page
+4. Edit Plan page
     - Add/Edit/Delete plans
     - Add new plan by specifying required attributes(title, priority, start time(for schedules), end time, repetition, visibility) and optional attributes(category, memo)
     - Edit attributes(title, priority, start time, end time, repetition, category, memo, visibility) of an existing plan
     - Delete an existing plan
-6. Manager page
+5. Manager page
     - Chat with AI Manager
     - Add, edit, delete, and view plans by sending a message in natural language(Korean)
     - Receive a summarized report of the plans in the desired time scope
@@ -88,12 +97,7 @@
 ### 1. Application Design
 
 **Front-End Algorithms**
-
-1. LoginPage
-    - `onClickLoginButton`: Attept login using the input email and password
-    - `onClickSignupButton`: Navigate to `SignUpUage`
-    - `onClickChangePasswordButton`: Navigate to `ChangePasswordPage`
-2. WeeklyCalendarPage
+1. WeeklyCalendarPage
     - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Plan`
     - `onClickPlanButton`: Show `ViewPlanPopupVie`w for the selected `Plan`
     
@@ -101,7 +105,7 @@
     
     - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Plan`
     - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
-3. MonthlyCalendarPage
+2. MonthlyCalendarPage
     - `onClickMonthLeftButton`: View previous month
     - `onClickMonthRightButton`: View following month
     - `onClickDayButton`: Show `ViewDayPopupView` for the selected date
@@ -115,7 +119,7 @@
     
     - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Plan`
     - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
-4. TodoListpage
+3. TodoListpage
     - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Todo`
     - `onFinishCheckboxChanged`: Toggle state of selected `ToDo`
     - `onClickTodoButton`: Show `ViewTodoPopupView` for the selected `Todo`
@@ -124,7 +128,7 @@
     
     - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Todo`
     - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
-5. EditPlanPage
+4. EditPlanPage
     - `onClickDoneButton`: Appoly changes to add/edit `Plan`
     - `onClickCancelButton`: Cancel changes and go back to previous screen
     - `onClickDeleteButton`: Delete the selected `Plan`
@@ -136,18 +140,17 @@
         
         SetRepeatPopupView
         
-6. ManagerPage
+5. ManagerPage
     - `onClickMicButton`: Start recording voice prompt
     - `onClickSendButton`: Send the content in the message box to AI Manager
 
 **ViewModels**
 
-1. LoginViewModel
-2. WeeklyCalendarViewModel
-3. MonthlyCalendarViewModel
-4. TodoListViewModel
-5. EditPlanViewModel
-6. ManagerViewModel
+1. WeeklyCalendarViewModel
+2. MonthlyCalendarViewModel
+3. TodoListViewModel
+4. EditPlanViewModel
+5. ManagerViewModel
 
 **Data Layers**
 
@@ -169,7 +172,6 @@
     
     `deletePlan(Plan)`: delete a schedule data
     
-- ScheduleLocalDataSource: An interface for local database through `ScheduleDao`
 - TodoRepository: Expose `Todo` data to the rest of the app
     
     `getTodosStream(filter): Flow<List<Todo>>`: retrieves todo data
@@ -186,7 +188,6 @@
     
     `deleteTodo(Todo)`: delete a todo data
     
-- TodoLocalDataSource: An interface for local database through `TodoDao`
 - MessageRepository: Expose `Message` data to the rest of the app
     
     `getMessagesStream(filter): Flow<List<Message>>`: retrieves Message data
@@ -197,7 +198,6 @@
     
     `deleteTodo(Category)`: delete a Category data
     
-- MessageLocalDataSource: An interface for local database through `MessageDao`
 - CategoryRepository: Expose `Category` data to the rest of the app
     
     `getCategoriesStream(filter): Flow<List<Category>>`: retrieves Category data
@@ -210,7 +210,6 @@
     
     `deleteTodo(Category)`: delete a Category data
     
-- CategoryLocalDataSource: An interface for local database through `CategoryDao`
 - RepeatGroupRepository: Expose `RepeatGroup` data to the rest of the app
     
     `getRepeatGroupById(id): Flow<RepeatGroup>`: retrieves RepeatGrouup data by Id
@@ -221,7 +220,6 @@
     
     `deleteTodo(RepeatGroup)`: delete a RepeatGroup data
     
-- RepeatGroupLocalDataSource: An interface for local database through `RepeatGroupDao`
 - RetrofitClient: Expose local data to server using Retrofit
 - CalendyAPI: define Backend API to communicate with server
 
@@ -231,18 +229,17 @@ use retrofit library  [https://square.github.io/retrofit](https://square.github.
 
 |  | URI | GET | POST | PUT | DELETE |
 | --- | --- | --- | --- | --- | --- |
-| User | /user/signup |  | create new user |  |  |
-| User | /user/login |  | login |  |  |
-| User | /user/logout |  | logout |  |  |
-| User | /user/{id} | get specific user |  | edit user info |  |
-| User | /user{id}/password |  |  | change password |  |
-| Schedule/Todo | /plan |  | create a plan |  |  |
-| Schedule/Todo | /plan/{id} | view a plan specified |  | update a plan specified | delete a plan specified |
-| Schedule/Todo | /plan/sync | pull plan  data from remote DB | push plan data to remote DB |  |  |
 | Message | /message/send |  | send a user’s talk to the server |  |  |
-| Message | /message/history/{id} | get chat history of specific user |  |  |  |
 
 ### 3. APIs & External Libraries
+
+**Room Library**
+
+- Used to enable simplified local database operations
+
+**Retrofit Library**
+
+- Used to connect with server with java/kotlin interfaces
 
 **OpenAI API - GPT-4**
 
@@ -257,18 +254,29 @@ use retrofit library  [https://square.github.io/retrofit](https://square.github.
 
 - Used as basis for Monthly Calender page
 
+**Compose Wheel Picker Library**
+
+- Used as Time Picker basis for Edit Plan page
+
+**Compose Rating Bar Library**
+
+- Used as Priority Rating basis for Edit Plan page
+
+
 ## Testing Plan
 
 ### Frontend Testing
 
 - Unit Test - JUnit, Mockito
     
-    Do Unit Testing for Viewmodel and Data layer
+    Do Unit Testing for Viewmodel
     
     Get test coverage report by Jacoco
     
 - Integration Test - Espresso
     
+    Do Integration Testing for Data Layer
+
     Do Integration Testing for application UI
     
 
