@@ -22,6 +22,9 @@
 
 - Update User Stories for User Acceptance Test
 
+**Rev. 2023/11/19 18:00 ver 1.4 (By Gunwoo Kim)**
+
+- Updated use cases
 
 # Abstact
 
@@ -53,51 +56,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 ## Use Cases
 
-### Case 01 : Sign Up
-
-- **Goal**: User wants to create own account
-- **Actor**: User
-- **Pre-conditions**: User is at the sign up page. User’s device is connected to internet.
-- **Main Scenario:**
-    1. User enters sign up page.
-    2. User enters own email and password, confirm password.
-    3. App sends sign up request to server.
-    4. Server sends verification code to user’s email.
-    5. User gets code and enter it into input view.
-    6. App sends code to server, and server creates new account 
-- **Success End**: User gets account with his/her email.
-- **Failure End & Extensions**:
-    1. Internet connection failure
-        1. App alerts network connection error (”인터넷 접속이 원활하지 않습니다”)
-        2. User checks internet connection and retries.
-    2. Invalid password (confirm password not corresponding, or password requirements not fulfilled)
-        1. Alert user to check the password or confirm password.
-        2. User re-enters password or confirm password.
-    3. Email already exists
-        1. Server responses fail. 
-        2. App alerts the email already exists (”이미 가입된 이메일입니다.”)
-        3. User re-enters with other email.
-
-### Case 02 : Sign In
-
-- **Goal:** User wants to log in with his/her own account
-- **Actor**: User
-- **Pre-conditions**: System have no cached account info. User’s device is connected to internet.
-- **Main Scenario**:
-    1. User enters email and password
-    2. App requires verification to server, and gets response
-    3. Logged in account data is cached into local storage
-    4. App requests existing user data from server, and save them to local storage if exists
-- **Success End**: User account and user data is cached into local storage
-- **Failure End & Extensions**:
-    1. Internet connection failure
-        1. App alerts network connection error (”인터넷 접속이 원활하지 않습니다”)
-        2. User checks internet connection and retries.
-    2. Incorrect Password or Invalid Account (email not exists)
-        1. App alerts that no email account exists or password is invalid (”이메일 혹은 비밀번호가 올바르지 않습니다.”)
-        2. User re-enters account information
-
-### Case 03 : View Weekly Schedule
+### Case 01 : View Weekly Schedule
 
 - **Goal:** User gets a screen with all the plans of the week
 - **Actor**: User
@@ -109,9 +68,8 @@ Furthermore, Calendy provides a personalized schedule management service based o
 - **Success End**: User gets view with weekly plans
 - **Failure End & Extensions**:
     
-    
 
-### Case 04 : View Monthly Schedule
+### Case 02 : View Monthly Schedule
 
 - **Goal:** User gets a screen with all the plans of the Month
 - **Actor**: User
@@ -123,7 +81,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 - **Success End**: User gets view with monthly plans
 - **Failure End & Extensions**:
 
-### Case 05 : View Daily Plan from Monthly Page
+### Case 03 : View Daily Plan from Monthly Page
 
 - **Goal:** Open detailed page of selected single plan.
 - **Actor**: User
@@ -139,7 +97,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
         1. The day is selected, but no pop up opens.
         2. If selected again, move to add plan (=edit plan) view.
 
-### Case 06 : View Daily Plan from Weekly Page
+### Case 04 : View Daily Plan from Weekly Page
 
 - **Goal:** Open detailed page of selected single plan.
 - **Actor**: User
@@ -154,7 +112,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
     1. User clicks time with no plan.
         1. Do nothing.
 
-### Case 07 : View Todo List
+### Case 05 : View Todo List
 
 - **Goal:** User gets list of todo list within some days
 - **Actor**: User
@@ -170,7 +128,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
     1. If user scrolls up or down but no data to load 
         1. Do nothing. Keep the todo view components unchanged
 
-### Case 08 : Add Plan
+### Case 06 : Add Plan
 
 - **Goal:** User wants to add plan
 - **Actor**: User
@@ -196,7 +154,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
         1. Contents are lost and the data will not be saved.
     
 
-### Case 09 : Edit Plan
+### Case 07 : Edit Plan
 
 - **Goal:** User wants to edit selected plan
 - **Actor**: User
@@ -218,7 +176,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
         1. Edited contents are lost and the data will not be updated.
         
 
-### Case 10 : AI Manager - Get Daily Briefing
+### Case 08 : AI Manager - Get Daily Briefing
 
 - **Goal:** User gets daily briefing
 - **Actor**: User wants to get daily briefing at morning (8 am)
@@ -234,7 +192,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
         1. Alert user to check internet connection (”인터넷 연결을 확인해주세요”)
     
 
-### Case 11 : AI Manager - Add or Edit Plan by Text
+### Case 09 : AI Manager - Add or Edit Plan by Text
 
 - **Goal:** User wants to add or edit existing plan by natural language text
 - **Actor**: User
@@ -251,35 +209,6 @@ Furthermore, Calendy provides a personalized schedule management service based o
         1. Alert user to check the network.
         2. User checks internet, and retries
     
-
-### Case 12 : AI Manager - Reminder and Recommendation
-
-- **Goal:** User wants to get reminder or recommendation for work in empty time
-- **Actor**: User
-- **Pre-conditions**: User’s device is connected to internet. App is running in background.
-- **Main Scenario**:
-    1. If there is no plan on the time, find some todo that is important and undone within 3 days
-    2. It sends push message to user, which includes reminder and recommendation to do the undone work.
-    3. Message will also be saved in the chat log.
-- **Success End**: User gets push message.
-- **Failure End & Extensions**:
-1. User’s device is not connected to internet
-    1. Alert user to check internet connection (”인터넷 연결을 확인해주세요”)
-    
-
-### Case 13 : Backup schedule data
-
-- **Goal:** User wants to save data to server
-- **Actor**: User
-- **Pre-conditions**: User has logged in. User’s device is connected to internet.
-- **Main Scenario**:
-    1. App sends local data to server.
-    2. 
-- **Success End**: User gets push message.
-- **Failure End & Extensions**:
-1. User’s device is not connected to internet
-    1. Alert user to check internet connection (”인터넷 연결을 확인해주세요”)
-
 ## User Stories
 
 ### User Story 1: Integrated Management of To-Do’s and Schedules
@@ -340,9 +269,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 # User Interface Requirements
 
 - Calendy overall wireframe
-
-<img width="846" alt="Untitled 1" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/d2119bf9-0825-4ef9-8654-52bc2eb05c81">
+<img width="846" alt="Untitled 1" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/2af140f2-437f-4ef4-93e8-cad003eb69d6">
 
 - AI manager detail wireframe
-
-![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/6e7b47e9-997c-42e3-8b3f-1dadfcef5042)
+<img width="846" alt="Untitled 2" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/b18a84f2-9144-4cef-8878-0ffa25eb227f">
