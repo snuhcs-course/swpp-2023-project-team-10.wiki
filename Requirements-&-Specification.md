@@ -24,7 +24,8 @@
 
 **Rev. 2023/11/19 18:00 ver 1.4 (By Gunwoo Kim)**
 
-- Updated use cases
+- Update Use Cases
+- Update User Interface Requirements
 
 # Abstact
 
