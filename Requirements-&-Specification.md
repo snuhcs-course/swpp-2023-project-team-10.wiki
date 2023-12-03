@@ -27,6 +27,11 @@
 - Update Use Cases
 - Update User Interface Requirements
 
+**Rev. 2023/11/21 20:30 ver 1.5 (By Hyehyun Chu)**
+
+- Update Use Cases
+- Update User Stories for User Acceptance Test
+
 # Abstact
 
 In today's busy world, keeping track of your schedule is a necessity. Whether it's classes, work, assignments, to-dos, or appointments with people, we use a variety of different methods and tools to keep track of our schedules, including calendars, weekly schedules, and to-do lists. Sometimes, however, our schedules can get scattered and confusing, and we can miss important things.
@@ -59,32 +64,31 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 ### Case 01 : View Weekly Schedule
 
-- **Goal:** User gets a screen with all the plans of the week
+- **Goal:** User gets a screen with all the plans of the week
 - **Actor**: User
 - **Pre-conditions**: User is at weekly view page
 - **Main Scenario**:
     1. User moves to weekly view page
     2. From the local storage, bring plan datas of the week
-    3. Fill weekly view with the data. 
+    3. Fill weekly view with the data.
 - **Success End**: User gets view with weekly plans
 - **Failure End & Extensions**:
-    
 
 ### Case 02 : View Monthly Schedule
 
-- **Goal:** User gets a screen with all the plans of the Month
+- **Goal:** User gets a screen with all the plans of the Month
 - **Actor**: User
 - **Pre-conditions**: User is at monthly view page
 - **Main Scenario**:
     1. User moves into monthly view page
     2. From the local storage, bring plan datas of the month
-    3. Fill monthly view with the data. 
+    3. Fill monthly view with the data.
 - **Success End**: User gets view with monthly plans
 - **Failure End & Extensions**:
 
 ### Case 03 : View Daily Plan from Monthly Page
 
-- **Goal:** Open detailed page of selected single plan.
+- **Goal:** Open detailed page of selected single plan.
 - **Actor**: User
 - **Pre-conditions**: User is at monthly page, and selects a day with at least one plan.
 - **Main Scenario**:
@@ -100,7 +104,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 ### Case 04 : View Daily Plan from Weekly Page
 
-- **Goal:** Open detailed page of selected single plan.
+- **Goal:** Open detailed page of selected single plan.
 - **Actor**: User
 - **Pre-conditions**: User is at weekly page, and selects a time slot with at least one plan.
 - **Main Scenario**:
@@ -115,7 +119,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 ### Case 05 : View Todo List
 
-- **Goal:** User gets list of todo list within some days
+- **Goal:** User gets list of todo list within some days
 - **Actor**: User
 - **Pre-conditions**: User is at Todo list page
 - **Main Scenario**:
@@ -126,80 +130,87 @@ Furthermore, Calendy provides a personalized schedule management service based o
     5. If user scrolls down at the bottom, bring latter todo datas within 7 days
 - **Success End**: User can see todo list of periods.
 - **Failure End & Extensions**:
-    1. If user scrolls up or down but no data to load 
+    1. If user scrolls up or down but no data to load
         1. Do nothing. Keep the todo view components unchanged
 
 ### Case 06 : Add Plan
 
-- **Goal:** User wants to add plan
+- **Goal:** User wants to add plan
 - **Actor**: User
-- **Pre-conditions**: User can click ‘Add Plan’ button. It’s in weekly/monthly page, daily popup, todo list page, and monthly todo list view.
+- **Pre-conditions**: User can click ‘Add Plan’ button. It’s in weekly/monthly page, daily popup, todo list page, and monthly todo list view. Or in Weekly page, user can click empty block of calendar.
 - **Main Scenario**:
-    1. User clicks ‘Add plan’ button.
+    1. User clicks ‘Add plan’ button or empty block of weekly calendar.
     2. Opens plan Editing page. System automatically write default time values.
-    3. Writes content of plan. 
+    3. Writes content of plan.
         1. At least title and time is required.
             1. If it is a schedule, enter start and end time or day.
             2. If it is a todo, enter only a single time or day or month or year.
-        2. Write other optional contents (repeating, category, priority)
+        2. Write other optional contents (category, priority)
     4. Press done button.
 - **Success End**: Data is saved in local storage, and it will be displayed in each views.
 - **Failure End & Extensions**:
     1. User did not enter the title.
-        1. Save title as (”제목 없음”)
-    2. User tireds to get out from page
-        1. Ask user to save or abandon the contents (”작성중인 계획을 저장하시겠습니까? / 저장하기 / 삭제하기”)
-        2. If user selected save, save the plan and leave page
-        3. If user selected delete, abandon the contents and leave page
-    3. App or page is closed unexpectedly
+        1. Save title as (”Untitled”)
+    2. App or page is closed unexpectedly
         1. Contents are lost and the data will not be saved.
-    
 
 ### Case 07 : Edit Plan
 
-- **Goal:** User wants to edit selected plan
+- **Goal:** User wants to edit selected plan
 - **Actor**: User
-- **Pre-conditions**: User can click ‘Edit Plan’ button. It’s in single plan view at daily popup, todo list page, and monthly todo list view.
+- **Pre-conditions**: User can click title of each plan. It’s in single plan view at daily popup, todo list page, and monthly todo list view.
 - **Main Scenario**:
     1. User clicks ‘Edit plan’ button.
     2. Opens plan Editing page. System finds the corresponding plan data in local storage and set the values.
-    3. Edit content of plan. 
+    3. Edit content of plan.
     4. Press done button.
 - **Success End**: Data is edited , and it will be displayed in each views.
 - **Failure End & Extensions**:
     1. User did not enter the title.
-        1. Save title as (”제목 없음”)
-    2. User tireds to get out from page
-        1. Ask user to save or abandon the contents (”변경 사항을 저장하시겠습니까? / 저장하기 / 삭제하기”)
-        2. If user selected save, update the plan and leave page.
-        3. If user selected delete, abandon the edited contents and leave page.
-    3. App or page is closed unexpectedly
+        1. Save title as (”Untitled”)
+    2. App or page is closed unexpectedly
         1. Edited contents are lost and the data will not be updated.
-        
 
 ### Case 08 : AI Manager - Get Daily Briefing
 
-- **Goal:** User gets daily briefing
+- **Goal:** User gets daily briefing
 - **Actor**: User wants to get daily briefing at morning (8 am)
 - **Pre-conditions**: User’s device is connected to internet. App is running in background.
 - **Main Scenario**:
-    1. App requires server to make briefing with the plan data within 3 days starting from today.
-    2. Server sends API call, get response, and send back to app.
-    3. App gets response.
-    4. App send push alarm and add the text to chat page.
+    1. User enter ‘브리핑 해줘’ to AI Manager
+    2. App requires server to make briefing with the plan data.
+    3. Server sends API call, get response, and send back to app.
+    4. App gets response.
+    5. App send push alarm and add the text to chat page.
 - **Success End**: User gets daily briefing with today’s plans and reminders of important plans within few days
 - **Failure End & Extensions**:
     1. User’s device is not connected to internet
         1. Alert user to check internet connection (”인터넷 연결을 확인해주세요”)
-    
 
 ### Case 09 : AI Manager - Add or Edit Plan by Text
 
-- **Goal:** User wants to add or edit existing plan by natural language text
+- **Goal:** User wants to add or edit existing plan by natural language text
 - **Actor**: User
 - **Pre-conditions**: User is at AI Manager chat page. User’s device is connected to internet.
 - **Main Scenario**:
-    1. User wirtes text into textview, and press send.
+    1. User writes text into textview, and press send.
+    2. App sends request with the text to server.
+    3. Server requests text interpretion to AI API.
+    4. Server gets formatted data from AI API, and send response to app
+    5. App gets response, post-process the data, add new plan or edit existing plan
+- **Success End**: Plan is successfully added or edited.
+- **Failure End & Extensions**:
+    1. Failed internet connection
+        1. Alert user to check the network.
+        2. User checks internet, and retries
+
+### Case 10 : AI Manager - Add or Edit Plan by Voice
+
+- **Goal:** User wants to add or edit existing plan by natural language speech
+- **Actor**: User
+- **Pre-conditions**: User is at AI Manager chat page. User’s device is connected to internet.
+- **Main Scenario**:
+    1. User touch mic button and talk.
     2. App sends request with the text to server.
     3. Server requests text interpretion to AI API.
     4. Server gets formatted data from AI API, and send response to app
@@ -214,35 +225,57 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 ### User Story 1: Integrated Management of To-Do’s and Schedules
 
-- As an organized person, I want to manage my tasks, personal schedules, and official schedules(such as school and work) in one application, so that I don’t have to use multiple services to manage my duties.
+- As an organized person, I can manage my tasks, personal schedules, and official schedules(such as school and work) in one application, so that I don’t have to use multiple services to manage my duties.
 - Acceptance Criteria:
-  - Given I am on the Weekly / Monthly Calendar page, then all the plans for that week / month should be distinguishably visible.
-  - Given I am on the Todo List Page, When I set the filter or leave it as none, Then all the ToDo’s matching the condition should be visible, including the ones that weren’t visible in the Weekly Calendar Page and Monthly Calendar page due to not having a specified deadline.
+    - **Scenario**: Schedules and ToDos should be handled in the one app
+    - **Given** I am on the Weekly / Monthly Calendar page,
+    - **When** I move to the date I want to check,
+    - **Then** all the plans for that week / month should be distinguishably visible.
+    - **Given** I am on the Todo List Page,
+    - **When** I set the filter or leave it as none,
+    - **Then** all the ToDos matching the condition should be visible.
 
-### User Story 2: Insert Plan via Text Prompt
+### User Story 2: Insert, Update, Delete Plans via App Screen Interaction
 
-- As a user, I want to add new plan quickly using a simple text prompt, so that I can easily update my schedule without navigating through complex menus.
+- As a user, I can add new detailed plan to my calendar, so that I can update my schedule with all the information I want to include. After that, I want to update the plan I want with a touch to an app screen interaction, so that I can update the information of the plan I intended to change.
 - Acceptance Criteria:
-  - Given I am on the Manager Page, When I send a message such as “이번 주 목요일에 컴퓨터구조 시험 추가해줘.”, Then AI Manager should insert corresponding plan (in this case, “컴퓨터구조 시험” for this Thursday) and notice me.
+    - **Scenario**: Intended plans and changes should be added and updated to the calendar
+    - **Given** I am on the Weekly / Monthly Calendar Page,
+    - **When** I click an add plan button on navigation bar,
+    - **Then** I can move on to Add Plan Page. And on the Add Plan Page, I can enter all the information I want about the plan to register it.
+    - **Given** I recognize something I want to change about the plan (e.g., the title, time, memos, etc.), click the specific plan to enter the Edit Plan Page.
+    - **When**, I make any changes I want and then confirm the undated plan.
+    - **Then**, I can able to see that the changes are well reflected on the Weekly / Monthly Calendar Page.
 
-### User Story 3: Delete Plans via Text Prompt
+### User Story 3: Insert, Update, Delete Plans via Text Prompt
 
-- As a user, I want to delete all my plans for today with a single text prompt, so that I don’t have to go through the pain of deleting all the plans one-by-one.
+- As a user, I can add new plan quickly using a simple text prompt, so that I can easily update my schedule without navigating through complex menus. After that, I want to delete all my plans for today with a single text prompt, so that I don’t have to go through the pain of deleting all the plans one-by-one.
 - Acceptance Criteria:
-  - Given I am on the Manager Page, When I send a message such as “오늘 계획 모두 삭제해줘.”, Then AI Manager should delete all the plans of today and notice me.
+    - **Scenario**: Intended plans should be added to and deleted from the calendar
+    - **Given** I am on the Manager Page,
+    - **When** I send a message such as “이번 주 목요일 저녁 7시에 컴퓨터구조 시험 추가해줘.”, “이번 주 목요일 저녁 7시에 컴퓨터구조 시험봐야해”, “이번 주 목요일 저녁 7시에 컴퓨터구조 시험이 있어” to add ‘컴퓨터구조 시험’ at this thursday 7pm,
+    - **Then** AI Manager should insert corresponding plan (in this case, “컴퓨터구조 시험” for this Thursday) and notice me.
+    - And **Given**, I am on the Manager Page,
+    - **When** I send a message such as “오늘 계획 모두 삭제해줘.”, “오늘은 쉴래”,
+    - **Then** AI Manager should delete all the plans of today and notice me.
 
-### User Story 4: Get Summarized Report of Plans
+### User Story 4: Get Summarized Report of Plans by AI Manager
 
-- As a user, I want to receive text summaries for a specific time scope of my future in natural language, so that I can intuitively & quickly evaluate the plans of my upcoming days.
+- As a user, I can receive text summaries for a specific time scope of my future in natural language, so that I can intuitively & quickly evaluate the plans of my upcoming days.
 - Acceptance Criteria:
-  - Given I am on the Manager Page, When I ask AI Manager for the summarization of my plans up to a certain point in time, Then AI Manager should give a summarized report that reflects priority & number of plans in natural language.
+    - **Scenario**: Intends to get a summary of my plans of upcoming days plans entered into the calendar
+    - **Given** I am on the Manager Page,
+    - **When** I ask AI Manager for the summarization of my plans up to a certain point in time by message such as “오늘 일정 보여줘”, “오늘 일정 중요한 순서대로 알려줘”, “브리핑 해줘”
+    - **Then** AI Manager should give a summarized report that reflects priority & number of plans in natural language.
 
-### User Story 5: Manage Plans via Voice Prompt
+### User Story 5: Manage Plans via Voice Input to AI Manager
 
-- As a user who don’t have free hand now, I want to use AI Manager feature with a single voice command, so that I don’t have to go through finding the correct time scope and typing in all the details.
+- As a user who don’t have free hand now, I can use AI Manager feature with a single voice command, so that I don’t have to go through finding the correct time scope and typing in all the details.
 - Acceptance Criteria:
-  - Given I am on the Manager Page, When I click the Mic Button, Then AI Manager should recognize correct voice prompt as text and execute the requested task.
-  - Given I am using Bixby assistant, When I speak natural language commands for Calendy, Then Calendy app should be open displaying AI Manager page and AI Manager should handle my prompt.
+    - **Scenario**: Willing to use the app with voice controls because of inability to type text due to lack of use of hands
+    - **Given** I am on the AI Manager of the app,
+    - **When** I click the Mic Button next to text input field,
+    - **Then** AI Manager should recognize correct voice prompt as text, move to AI Manager page and execute the requested task.
 
 # Non-functional Requirements
 
