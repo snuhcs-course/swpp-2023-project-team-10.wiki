@@ -27,7 +27,7 @@
 - Update Use Cases
 - Update User Interface Requirements
 
-**Rev. 2023/11/21 20:30 ver 1.5 (By Hyehyun Chu)**
+**Rev. 2023/12/03 20:30 ver 1.5 (By Hyehyun Chu)**
 
 - Update Use Cases
 - Update User Stories for User Acceptance Test
