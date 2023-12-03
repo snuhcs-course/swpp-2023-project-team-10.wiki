@@ -33,6 +33,13 @@
 - Updated API & External Library
 - Updated Testing Plan
 
+**Rev. 2023/12/03 20:30 ver 1.4 (By Hyehyun Chu)**
+
+- Added User Testing
+- Updated Testing Plan
+- Updated Class Diagram
+- Updated View, Implementation Details
+
 ## System Design
 
 ### System Architecture
@@ -66,26 +73,25 @@
 
 1. Weekly Calendar page
     - View plans for the selected week
-    - Add new plan
-    - View details of a plan as a pop-up by tapping on the title
-    - Navigate to Edit Plan page for the selected plan by tapping on the edit button in the View Plan pop-up
+    - Navigate to neighboring weeks by swiping horizontally in the Weekly Calendar
+    - Add new plan for the selected time and day by tapping the empty block of the Weekly Calendar
+    - View details of a plan and navigate to Edit Plan page for the selected plan by tapping on the title of plan in the Weekly Calendar
 2. Monthly Calendar page
     - View plans for the selected month
     - Days with plans that have visibility set to true will be denoted by a dot under the date number
     - View plans for a day as a pop-up by tapping on the date
-    - Navigate to neighboring days by swiping horizantally in the View Day pop-up
+    - Navigate to neighboring days by swiping horizontally in the View Day pop-up
     - Add new plan for the selected day by tapping the add button in the View Day pop-up
     - View details of a plan as a pop-up by tapping on the plan in the View Day pop-up
-    - Navigate to Edit Plan page for the selected plan by tapping on the edit button in the View Plan pop-up
+    - Navigate to Edit Plan page for the selected plan by tapping on the title of plan in the View Plan pop-up
 3. To-Do List page
     - View all To-Do’s in chronological order
-    - Filter To-Do’s by time, priority, category, and state
-    - View details of a To-Do as a pop-up by tapping on the title
-    - Navigate to Edit Plan page for the selected plan by tapping on the edit button in the View To-Do pop-up
+    - Filter To-Do’s by status of complete
+    - View details of a To-Do and navigate to Edit Plan page for the selected plan by tapping on the title
 4. Edit Plan page
     - Add/Edit/Delete plans
-    - Add new plan by specifying required attributes(title, priority, start time(for schedules), end time, repetition, visibility) and optional attributes(category, memo)
-    - Edit attributes(title, priority, start time, end time, repetition, category, memo, visibility) of an existing plan
+    - Add new plan by specifying required attributes(title, priority, start time(for schedules), end time) and optional attributes(category, memo)
+    - Edit attributes(title, priority, start time, end time, category, memo) of an existing plan
     - Delete an existing plan
 5. Manager page
     - Chat with AI Manager
@@ -267,6 +273,7 @@ use retrofit library  [https://square.github.io/retrofit](https://square.github.
 
 ### Frontend Testing
 
+- Objective: To validate the unit of the software performance in frontend
 - Unit Test - JUnit, Mockito
     
     Do Unit Testing for Viewmodel
@@ -276,10 +283,23 @@ use retrofit library  [https://square.github.io/retrofit](https://square.github.
 - Integration Test - Espresso
     
     Do Integration Testing for Data Layer
-
+    
     Do Integration Testing for application UI
     
 
 ### Backend Testing (Node js)
 
 - jest
+
+### **User Testing**
+
+- Objective: To estimate the ease of managing schedules after using the application.
+- Method: 2 days of deployment study
+    - SUS-based pre-survey on existing scheduling methods used
+    - Use application(least 1 week of schedule should be migrated to Calendy)
+    - SUS-based post-survey about Calendy
+    - Compares the results of the pre-survey and post-survey
+- Survey Questions
+    - Usefulness of app (rated with 7 point Likert scale)
+    - User satisfaction with AI Manager (rated with 7 point Likert scale)
+- Goal: Overall increase in SUS-based survey and willingness to continue using
