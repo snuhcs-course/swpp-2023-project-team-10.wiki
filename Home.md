@@ -1,6 +1,6 @@
 Welcome to the swpp-2023-project-team-10 wiki!
 
-We make a planner application for integrated management of schedules and to-do's to help people utilize the time, by highly usable UI/UX design and the AI Management System.
+We make a planner application for integrated management of schedules and to-do's to help people utilize the time efficiently, with highly usable UI/UX design and the AI Manager.
 
 Docs:
 
