@@ -40,6 +40,10 @@
 - Updated Class Diagram
 - Updated View, Implementation Details
 
+**Rev. 2023/12/09 00:39 ver 1.5 (By Hyehyun Chu)**
+
+- Added Manager Implementation Details
+
 ## System Design
 
 ### System Architecture
@@ -237,7 +241,9 @@ use retrofit library  [https://square.github.io/retrofit](https://square.github.
 | --- | --- | --- | --- | --- | --- |
 | Message | /message/send |  | send a user’s talk to the server |  |  |
 
-### 3. APIs & External Libraries
+### 3. [Manager Implementation Details](https://github.com/snuhcs-course/swpp-2023-project-team-10/wiki/Manager-Implementation-Details)
+
+### 4. APIs & External Libraries
 
 **Room Library**
 
