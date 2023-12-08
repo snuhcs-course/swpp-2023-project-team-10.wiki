@@ -1,5 +1,3 @@
-# Summary Generation Prompt
-
 SYSTEM: 
 
 SCHEDULE is an event that has both start time & end time. TODO is a task that only has due time. The term PLAN includes both TODO and SCHEDULE. Priority is from 1~5, higher the more important. In TODO, complete is a boolean value that represents whether TODO is complete or not.
