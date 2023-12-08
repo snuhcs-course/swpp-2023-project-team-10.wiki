@@ -40,7 +40,7 @@
 - Updated Class Diagram
 - Updated View, Implementation Details
 
-**Rev. 2023/12/09 00:39 ver 1.5 (By Hyehyun Chu)**
+**Rev. 2023/12/09 00:39 ver 1.5 (By Yoonjae Jung)**
 
 - Added Manager Implementation Details
 
