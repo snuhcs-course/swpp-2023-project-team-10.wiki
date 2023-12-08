@@ -1,5 +1,3 @@
-# Manager Implementation Details
-
 # Predefined Requirements
 
 Our goal was to have Manager be more capable than any other AI assistant service in the domain of task & schedule management. To achieve that, we expected Manager to be capable of the following:
