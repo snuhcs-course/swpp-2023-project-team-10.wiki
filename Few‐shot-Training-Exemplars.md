@@ -1,5 +1,3 @@
-# Few-shot Training Exemplars
-
 USER:
 Current Time: [2023-11-23 20:25:39]
 
