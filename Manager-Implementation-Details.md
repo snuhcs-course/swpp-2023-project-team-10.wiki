@@ -2,9 +2,9 @@
 
 Our goal was to have Manager be more capable than any other AI assistant service in the domain of task & schedule management. To achieve that, we expected Manager to be capable of the following:
 
-- Handle any kind of prompt that has the slightest possibility to be interpreted into operation on plans
-- Perform any type of operation than can be done manually by the user
-- Intelligently categorize new plans within the user-defined categories based on the context
+- Handle any kind of prompt that has the slightest possibility to be interpreted as operation on plans
+- Perform any type of operation that can be done in the application
+- Automatically categorize new plans within the user-defined categories based on the context
 - Be more efficient than manual operation done by user(e.g. operate with smaller latency than the time it takes for user to type in all the details when adding a plan)
 - Understand and utilize user-specific information such as records of existing plans & categories
     - “과제 카테고리 모두 삭제해줘.”
@@ -49,9 +49,9 @@ Latency was mainly dependent on the size of the output, with surprisingly low re
     "DELETE FROM TODO WHERE category_id=1 AND date(due_time) LIKE '2023-11%';"
     
 
-## How Much Information should be Provided to the LLM?
+## Data Provided to & Handled by GPT-4
 
-Along with the basic user prompt, information such as current time and user-specific data needs to be provided as context. User-specific data includes records of existing plans & categories and past conversations. Including all of the data was not an option due to the token limitation and latency. Since SQL supports referencing values of existing records(SELECT), it was possible for the model to generate queries that could handle context without being provided the context directly. However, doing so would limit utilizing the powers of LLM in handling the data but only allow operations supported by SQL. Consider the user prompt “민석이랑 밥먹기 삭제해줘”.  Without any user-specific data provided, the output query would be of the form “… WHERE title=’민석이랑 밥먹기’”. This would not generate the correct result if the plan was titled “민석이랑 밥”. Such inconsistencies were hard to handle using SQL operations alone, especially when the data type was not numeric. So for the title attribute of plans, being the most frequently used and also text type, we provided the data along with the id to the model. We also provided the title and id of categories. The model was prompted and trained to directly search the title and use the id of given data for condition on title attributes instead of WHERE condition of SQL. Along with enabling various user prompts relating to the title, this also enabled intelligent categorization of new plans based on the title of categories and values of the new plan.
+Along with the basic user prompt, information such as current time and user-specific data needs to be provided as context. User-specific data includes records of existing plans & categories and past conversations. Including all of the data was not an option due to the token limitation and latency. Since SQL supports referencing values of existing records(SELECT), it was possible for the model to generate queries that could handle context without being provided the context directly. However, doing so would limit utilizing the powers of LLM in handling the data but only allow operations supported by SQL. Consider the user prompt “민석이랑 밥먹기 삭제해줘”.  Without any user-specific data provided, the output query would be of the form “… WHERE title=’민석이랑 밥먹기’”. This would not generate the correct result if the plan was titled “민석이랑 밥”. Such inconsistencies were hard to handle using SQL operations alone, especially when the data type was not numeric. So for the title attribute of plans, being the most frequently used and also text type, we provided the data along with the id to the model. We also provided the title and id of categories. The model was prompted and trained to directly search the title and use the id of given data for condition on title attributes instead of WHERE condition of SQL. Along with enabling various user prompts relating to the title, this also enabled intelligent and automatic categorization of new plans based on the title of categories and values of the new plan.
 
 SQLite also supports retrieval of current time. However, we decided to provide current time as part of the prompt for the same reason as above. The time operations supported by SQLite were not sufficient to handle conditions such as “11월 매주 화요일” which could only be correctly handled by providing the model with the current time explicitly.
 
