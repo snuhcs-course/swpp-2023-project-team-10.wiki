@@ -4,6 +4,35 @@
 
 ### Team 10 : Jajuboja (자주보자)
 
+# Requirement & Specification Guidelines
+
+**Rev. 2023/10/05 10:25 ver 1.0 (By Hochan Bang)**
+
+- Initial creation
+
+**Rev. 2023/10/21 00:00 ver 1.1 (By Yoonjae Jung)**
+
+- Separated Use Cases & User Stories and added User Stories
+
+**Rev. 2023/11/5 10:00 ver 1.2 (By Jaemin Choi)**
+
+- Add detail wireframe of AI manager feature & update competitive landscape
+
+**Rev. 2023/11/12 23:50 ver 1.3 (By Gunwoo Kim)**
+
+- Update User Stories for User Acceptance Test
+
+**Rev. 2023/11/19 18:00 ver 1.4 (By Gunwoo Kim)**
+
+- Update Use Cases
+- Update User Interface Requirements
+
+**Rev. 2023/12/03 20:30 ver 1.5 (By Hyehyun Chu)**
+
+- Update Use Cases
+- Update User Stories for User Acceptance Test
+
+
 # Abstact
 
 In today's busy world, keeping track of your schedule is a necessity. Whether it's classes, work, assignments, to-dos, or appointments with people, we use a variety of different methods and tools to keep track of our schedules, including calendars, weekly schedules, and to-do lists. Sometimes, however, our schedules can get scattered and confusing, and we can miss important things.
