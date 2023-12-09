@@ -44,54 +44,50 @@
 
 - Added Manager Implementation Details
 
+**Rev. 2023/12/09 11:00 ver 1.6 (By Jaemin Choi)**
+
+- Update Class Diagram, View Details
+
 ## System Design
 
 ### System Architecture
 
-![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/cebc4f13-b478-4e42-814e-28f51a94a6ce)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/502dcd40-2d53-444d-aa9b-382460524400)
 
 ### Android Application Class Diagram
 
-<img width="7392" alt="UILayer" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/be2ac0a8-8634-45b9-9eae-19164b6ab0cd">
-<img width="11328" alt="Data Layer" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/f11bb9d3-e378-4ec3-a0df-cd7b75f69c1e">
-<img width="300" alt="Manual DI" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/4f38671e-964b-4d17-95ca-7590d9886a7b">
-<img width="600" alt="Datas" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/43813975/6f21e107-a6f2-40f7-8d5a-a56586ca075a">
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/bdeb5f1a-4c26-45a3-a48f-96196472a7ee)
 
-[Figma Link](https://www.figma.com/file/kAcxIpQ4J0wVxLSyGm3ZHi/Calendy-Class-Diagrams-01-(Copy)?type=whiteboard&node-id=0%3A1&t=QxOjYCuDGEEgiTDq-1)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/fe1cf820-cbd8-41bf-819f-7cc09fb9e9b2)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/58e7777e-4e03-4a89-bf66-6ba71fa6c22c)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/b49c8fbf-3837-4790-bdc6-5220abab709d)
 
 ### Data Models
 
-![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/8f1a3c4f-8d07-40e8-bc57-87eb70e67b36)
-
-![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/b9b55cac-6109-4135-9d1e-27099cc0c437)
-
-[https://www.figma.com/file/T92c3QIwbAr7LMgUTUQiSg/Database-Diagram-(Community)?type=design&mode=design&t=lpQzPPkn8gYLZcdf-1](https://www.figma.com/file/T92c3QIwbAr7LMgUTUQiSg/Database-Diagram-(Community)?type=design&mode=design&t=lpQzPPkn8gYLZcdf-1)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/eccb76b9-d202-4a19-83b1-c6618e792ca3)
 
 ### ViewModel
 
-<img width="3845" alt="Untitled 4" src="https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/f833ec0f-457d-4668-8cb5-d4f90cd25014">
-
-[https://www.figma.com/file/X6zY0h4Cxu4AysL4fiisdM/Untitled?type=whiteboard&node-id=0%3A1&t=sD3xM8wBhg73fFLQ-1](https://www.figma.com/file/X6zY0h4Cxu4AysL4fiisdM/Untitled?type=whiteboard&node-id=0%3A1&t=sD3xM8wBhg73fFLQ-1)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-10/assets/68260005/f6d3ffea-16c6-453f-b2fc-f3d20294115a)
 
 ### View
 
-1. Weekly Calendar page
+1. Weekly Page
     - View plans for the selected week
     - Navigate to neighboring weeks by swiping horizontally in the Weekly Calendar
     - Add new plan for the selected time and day by tapping the empty block of the Weekly Calendar
     - View details of a plan and navigate to Edit Plan page for the selected plan by tapping on the title of plan in the Weekly Calendar
-2. Monthly Calendar page
+2. Monthly Page
     - View plans for the selected month
     - Days with plans that have visibility set to true will be denoted by a dot under the date number
     - View plans for a day as a pop-up by tapping on the date
     - Navigate to neighboring days by swiping horizontally in the View Day pop-up
     - Add new plan for the selected day by tapping the add button in the View Day pop-up
-    - View details of a plan as a pop-up by tapping on the plan in the View Day pop-up
     - Navigate to Edit Plan page for the selected plan by tapping on the title of plan in the View Plan pop-up
 3. To-Do List page
     - View all To-Do’s in chronological order
     - Filter To-Do’s by status of complete
-    - View details of a To-Do and navigate to Edit Plan page for the selected plan by tapping on the title
+    - View details of a To-Do and navigate to Edit Plan page for the selected To-Do by tapping on the title
 4. Edit Plan page
     - Add/Edit/Delete plans
     - Add new plan by specifying required attributes(title, priority, start time(for schedules), end time) and optional attributes(category, memo)
@@ -106,65 +102,83 @@
 
 ### 1. Application Design
 
-**Front-End Algorithms**
-1. WeeklyCalendarPage
-    - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Plan`
-    - `onClickPlanButton`: Show `ViewPlanPopupVie`w for the selected `Plan`
+**Front-End Algorithms** 
+
+ 0.  Bottom Navigation
+
+- Week button : navigate to Weekly Page
+- Month button : navigate to Monthly Page
+- Mic button : open voice assistant popup
     
-    ViewPlanPopupView:
+    Voice Assistance Popup:
     
-    - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Plan`
-    - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
-2. MonthlyCalendarPage
+    - `startVoiceRecognition`: Start listening user’s voice
+    - `stopVoiceRecognition`: Stop listening user’s voice
+- Todo button : navigate to Todo List Page
+- Manager button : navigate to Manager Page
+1. Weekly Page
+    - `onClickTimeSlot`: Navigate to `EditPlanPage` to add new `Plan` at selected time
+    - `onClickPlan`: Open `EditPlanPage` for the selected `Plan`
+    - `onLongClickTodo`: Change the completion status of selected `Todo`
+    - `onClickWeekLeftButton`: View previous week
+    - `onClickWeekRightButton`: View following week
+2. Monthly Page
     - `onClickMonthLeftButton`: View previous month
     - `onClickMonthRightButton`: View following month
-    - `onClickDayButton`: Show `ViewDayPopupView` for the selected date
-    
-    DayPlanListView:
-    
-    - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Plan` for the selected day
-    - `OnClickPlanButton`: Show `ViewPlanPopupView` for the selected `Plan`
-    
-    DayPlanDetailView:
-    
-    - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Plan`
-    - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
-3. TodoListpage
-    - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Todo`
-    - `onFinishCheckboxChanged`: Toggle state of selected `ToDo`
-    - `onClickTodoButton`: Show `ViewTodoPopupView` for the selected `Todo`
-    
-    ViewTodoPopupView:
-    
-    - `onClickEditButton`: Navigate to `EditPlanPage` for the selected `Todo`
-    - `onFinishedCheckboxChanged`: Toggle state of the selected `Todo`
+    - `onDoubleClickDayButton`: Show `ViewDayPopupView` for the selected date
+        
+        Plan List Popup:
+        
+        - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Plan` for the selected day
+        - `OnClickPlan`: Open `EditPlanPage` for the selected `Plan`
+        - `onClickCheckbox`: Change the completion status of selected `ToDo`
+        - `onClickLeftButton`: Navigate to Plan List Popup of previous day
+        - `onClickRightButton`: Navigate to Plan List Popup of following day
+3. TodoList Page
+    - `onClickAddButton`: Navigate to `EditPlanPage` to add new `Todo`
+    - `onClickCheckbox`: Change the completion status of selected `ToDo`
+    - `onClickTodo`: Open `EditPlanPage` for the selected `Todo`
+    - `onClickMonthLeftButton`: View previous month
+    - `onClickMonthRightButton`: View following month
+    - `onClickMonthButton`: open month selecting bottomSheet
+    - `onClickHideSwitch`: Set visibility for completed `Todo`
 4. EditPlanPage
-    - `onClickDoneButton`: Appoly changes to add/edit `Plan`
+    - `onClickSubmitButton`: Apply changes to add/edit `Plan`
     - `onClickCancelButton`: Cancel changes and go back to previous screen
-    - `onClickDeleteButton`: Delete the selected `Plan`
-    - `SetRepeat`: Set repetition type for the selected `Plan`
-    - `DateSelector`: Set time for the selected `Plan`
-    - `CategorySelector`: Set category for the selected `Plan`
+    - `onClickDeleteButton`: Delete the selected `Plan`
+    - `PlanTypeRadioButton`: Set Type(`Schedule`,`Todo`) for the selected `Plan`
+    - `TitleTextField`: Set Title for the selected `Plan`
+    - `DateSelector`: Set time for the selected `Plan`
+    - `CategorySelector`: Set category for the selected `Plan`
         
-        CategorySelectorPopupView
+        CategorySelectorPopup:
         
-        SetRepeatPopupView
-        
-5. ManagerPage
-    - `onClickMicButton`: Start recording voice prompt
+    - `TextFiled`: Set Title for the selected `Plan`
+    - `MemoTextField`: write memo for the selected `Plan`
+5. ManagerPage(Message Page)
+    - `onClickHelpButton`: Show Help messages for user
     - `onClickSendButton`: Send the content in the message box to AI Manager
+    - `MessageInputField`: Write the content in the message box
+    - `onDoubleClickUserMessage`: Copy the content of the selected message in the message box
+    - `ShowDetailButton`: Open Plan Revision List Popup
+        
+        Plan Revision List Popup
+        
+        - `onClickUndoButton`: Revert all changes in popup
+        - `OnClickModiefiedPlan`: View a modified plan on the `EditPlanPage` or revert it
 
 **ViewModels**
 
-1. WeeklyCalendarViewModel
-2. MonthlyCalendarViewModel
-3. TodoListViewModel
-4. EditPlanViewModel
-5. ManagerViewModel
+1. WeeklyViewModel : manage Weekly Page UIState & connect WeeklyPage with PlanRepository
+2. MonthlyViewModel : manage Monthly Page UIState & connect Monthly Page with PlanRepository
+3. TodoListViewModel : manage TodoList Page UIState & connect TodoList Page with TodoRepository
+4. EditPlanViewModel : manage EditPlan Page UIState & connect EditPlan Page with PlanRepository, CategoryRepository
+5. MessagePageViewModel : manage Manager Page UIState & connect Manager Page with MessageRepository
+6. MessagePlanLogViewModel : connect Manager Page with HistoryRepository
 
 **Data Layers**
 
-- PlanRepository: Expose `Plan` data to the rest of the app that integrate `Schedule` and `Todo`
+- PlanRepository: Expose `Plan` data to the rest of the app that integrate `Schedule` and `Todo`
     
     `getPlansStream(filter): Flow<List<Plan>>`: retrieves plan data
     
@@ -172,7 +186,7 @@
     
     `getAllPlans(): Flow<List<Plan>>`: retrieves whole plan data
     
-- ScheduleRepository: Expose `Schedule` data to the rest of the app
+- ScheduleRepository: Expose `Schedule` data to the rest of the app
     
     `getSchedulesStream(filter): Flow<List<Schdule>>`: retrieves schedule data
     
@@ -182,11 +196,11 @@
     
     `deletePlan(Plan)`: delete a schedule data
     
-- TodoRepository: Expose `Todo` data to the rest of the app
+- TodoRepository: Expose `Todo` data to the rest of the app
     
     `getTodosStream(filter): Flow<List<Todo>>`: retrieves todo data
     
-    `getYearlyTodosStream(filter): Flow<List<Todo>>`: retrieves yearly  todo data
+    `getYearlyTodosStream(filter): Flow<List<Todo>>`: retrieves yearly todo data
     
     `getMonthlyTodosStream(filter): Flow<List<Todo>>`: retrieves monthly todo data
     
@@ -198,7 +212,7 @@
     
     `deleteTodo(Todo)`: delete a todo data
     
-- MessageRepository: Expose `Message` data to the rest of the app
+- MessageRepository: Expose `Message` data to the rest of the app
     
     `getMessagesStream(filter): Flow<List<Message>>`: retrieves Message data
     
@@ -208,7 +222,7 @@
     
     `deleteTodo(Category)`: delete a Category data
     
-- CategoryRepository: Expose `Category` data to the rest of the app
+- CategoryRepository: Expose `Category` data to the rest of the app
     
     `getCategoriesStream(filter): Flow<List<Category>>`: retrieves Category data
     
@@ -220,26 +234,17 @@
     
     `deleteTodo(Category)`: delete a Category data
     
-- RepeatGroupRepository: Expose `RepeatGroup` data to the rest of the app
-    
-    `getRepeatGroupById(id): Flow<RepeatGroup>`: retrieves RepeatGrouup data by Id
-    
-    `insertTodo(RepeatGroup)`: insert a RepeatGroup data
-    
-    `updateTodo(RepeatGroup)`: update a RepeatGroup data
-    
-    `deleteTodo(RepeatGroup)`: delete a RepeatGroup data
-    
-- RetrofitClient: Expose local data to server using Retrofit
+- HistoryRepository: Save history about plan revision log
 - CalendyAPI: define Backend API to communicate with server
 
 ### 2. Backend API
 
-use retrofit library  [https://square.github.io/retrofit](https://square.github.io/retrofit/)
+use retrofit library [https://square.github.io/retrofit](https://square.github.io/retrofit/)
 
-|  | URI | GET | POST | PUT | DELETE |
-| --- | --- | --- | --- | --- | --- |
-| Message | /message/send |  | send a user’s talk to the server |  |  |
+| URI | GET | POST | PUT | DELETE |
+| --- | --- | --- | --- | --- |
+| /manager/send |  | send a user’s talk to the server |  |  |
+| /manager/briefing |  | send user’s briefing request to the server |  |  |
 
 ### 3. [Manager Implementation Details](https://github.com/snuhcs-course/swpp-2023-project-team-10/wiki/Manager-Implementation-Details)
 
