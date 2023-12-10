@@ -39,7 +39,7 @@ In today's busy world, keeping track of your schedule is a necessity. Whether it
 
 Calendy is a scheduling software developed to solve this problem, giving users the ability to effectively manage and organize their schedules. It offers a variety of forms for managing your schedule, and you can see them all at a glance on one screen.
 
-Furthermore, Calendy provides a personalized schedule management service based on your schedule information. Before you start your day, Calendy provides you with a briefing that includes your schedule for the day, as well as reminders of important events in the near future, and helps you manage your schedule in the form of a conversation with an AI manager.
+Furthermore, Calendy provides a personalized schedule management service based on your schedule information. It provides you with a briefing that includes your schedule for the day, as well as reminders of important events, and helps you manage your schedule in the form of a conversation with an AI manager.
 
 # Customer
 
@@ -284,8 +284,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 ### AI API Call
 
-- Total API Call should be at most 3 call
-- Total response time from user request should not be late more than 2 seconds, for every AI prompt request
+- Average response time from user request should not be late more than 3 seconds, for every AI prompt request
 
 ### CRUD API Call
 
@@ -295,7 +294,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 
 - For each view with a lot of plan list, they should not be laggy
 
-## Usablility
+## Usability
 
 ### AI Manager usability
 
