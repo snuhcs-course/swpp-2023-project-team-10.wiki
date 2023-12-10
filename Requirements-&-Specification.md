@@ -33,7 +33,7 @@
 - Update User Stories for User Acceptance Test
 
 
-# Abstact
+# Abstract
 
 In today's busy world, keeping track of your schedule is a necessity. Whether it's classes, work, assignments, to-dos, or appointments with people, we use a variety of different methods and tools to keep track of our schedules, including calendars, weekly schedules, and to-do lists. Sometimes, however, our schedules can get scattered and confusing, and we can miss important things.
 
@@ -196,7 +196,7 @@ Furthermore, Calendy provides a personalized schedule management service based o
 - **Main Scenario**:
     1. User writes text into textview, and press send.
     2. App sends request with the text to server.
-    3. Server requests text interpretion to AI API.
+    3. Server requests text interpretation to AI API.
     4. Server gets formatted data from AI API, and send response to app
     5. App gets response, post-process the data, add new plan or edit existing plan
 - **Success End**: Plan is successfully added or edited.
