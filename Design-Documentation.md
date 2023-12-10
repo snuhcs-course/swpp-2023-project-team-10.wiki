@@ -298,9 +298,13 @@ use retrofit library [https://square.github.io/retrofit](https://square.github.
     Do Integration Testing for application UI
     
 
-### Backend Testing (Node js)
+### GPT Testing
 
-- jest
+- Objective:  To check the Accuracy of GPT API
+- Method: Send various User inputs to GPT manually and view the processing result
+- Testing Table
+
+  https://www.notion.so/shootingstaa/cc4c3212aaf44678ad25ff57827c2c86?v=74aa12b266e44cb7a6603ab271c198da&pvs=4
 
 ### **User Testing**
 
